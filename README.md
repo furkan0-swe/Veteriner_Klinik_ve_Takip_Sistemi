@@ -41,3 +41,10 @@ Bu haftaki çalışmada veritabanı şemasındaki tablolara örnek verilerin ekl
 * **Muayene ve Tedavi Kayıtları (`Muayeneler` & `TedaviDetay`):** Geçmiş muayene kayıtları, teşhisler ve uygulanan tedavi detayları ilişkisel bütünlüğe uygun olarak girildi.
 * **Randevu Sistemi (`Randevular`):** İleri ve geçmiş tarihli randevu kayıtları; `Bekliyor`, `Tamamlandı` ve `İptal` durum kısıtlarına (`CHECK`) uygun şekilde sisteme işlendi.
 * **Veri Tipi ve Karakter Uyumluluğu:** Türkçe karakter destekleri (`NVARCHAR` / `N'...'`) ve tarih-saat (`DATETIME`) format uyuşmazlıkları giderildi.**
+
+
+**3. Güncelleme – Programatik Veritabanı Nesneleri
+* **View (Görünümler):** Tablolardaki ID değerlerini (Tür, Irk, Müşteri, Veteriner) okunabilir isimlere çeviren `vw_HayvanDetayListesi` ve `vw_MuayeneGecmisi` sanal tabloları oluşturuldu.
+* **Stored Procedure (Saklı Yordamlar):** Parametreli yeni muayene kaydı için `sp_MuayeneEkle` ve randevu durumu güncellemek için `sp_RandevuDurumGuncelle` prosedürleri yazıldı.
+* **Trigger (Tetikleyici):** `TedaviDetay` tablosuna ilaç eklendiğinde `Ilaclar` tablosundaki stok miktarını otomatik düşüren `trg_IlacStokDusur` tetikleyicisi eklendi.
+* Tüm nesneler test edilip **`03_Programatik_Nesneler.sql`** adıyla `SQL_Sorgulari` klasörüne yüklendi.**
